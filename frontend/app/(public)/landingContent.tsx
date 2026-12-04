@@ -171,6 +171,7 @@ export function LandingContent() {
     NoticiaPublica[]
   >([]);
   const [cartasVitrine, setCartasVitrine] = useState<CartaVitrine[]>([]);
+  const [efeitosHeroAtivos, setEfeitosHeroAtivos] = useState(false);
 
   useEffect(() => {
     const sincronizarModal = () => setModal(obterModalAuth());
@@ -181,6 +182,17 @@ export function LandingContent() {
       window.removeEventListener("popstate", sincronizarModal);
       window.removeEventListener(eventoModalAuth, sincronizarModal);
     };
+  }, []);
+
+  useEffect(() => {
+    const consulta = window.matchMedia(
+      "(min-width: 761px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    const atualizarEfeitos = () => setEfeitosHeroAtivos(consulta.matches);
+
+    atualizarEfeitos();
+    consulta.addEventListener("change", atualizarEfeitos);
+    return () => consulta.removeEventListener("change", atualizarEfeitos);
   }, []);
 
   function trocarModal(novoModal: ModalAuth) {
@@ -203,7 +215,9 @@ export function LandingContent() {
 
   return (
     <main className={styles.pagina}>
-      <ShaderBackground className={styles.shaderHero} />
+      {efeitosHeroAtivos ? (
+        <ShaderBackground className={styles.shaderHero} />
+      ) : null}
       <section id="home" className={styles.hero}>
         <div className={styles.particulas} aria-hidden="true">
           {Array.from({ length: 18 }).map((_, indice) => (

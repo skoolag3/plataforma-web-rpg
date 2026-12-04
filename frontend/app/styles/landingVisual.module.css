@@ -28,7 +28,7 @@
   position: absolute;
   inset: -0.8rem -1rem 0 -3.5rem;
   z-index: 1;
-  background-image: url("https://res.cloudinary.com/djqmayaj1/image/upload/v1778564318/dca07fa0-0e76-47bd-aa6f-954dd3037737-Photoroom_1_-Photoroom_az4yog.png");
+  background-image: url("https://res.cloudinary.com/djqmayaj1/image/upload/f_auto,q_auto,w_1400,c_limit/v1778564318/dca07fa0-0e76-47bd-aa6f-954dd3037737-Photoroom_1_-Photoroom_az4yog.png");
   background-position: center top 2rem;
   background-repeat: no-repeat;
   background-size: auto min(116%, 49rem);
@@ -156,6 +156,40 @@
 
   to {
     translate: 0 -0.42rem;
+  }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .personagemHero::before {
+    background-image: url("https://res.cloudinary.com/djqmayaj1/image/upload/f_auto,q_auto,w_700,c_limit/v1778564318/dca07fa0-0e76-47bd-aa6f-954dd3037737-Photoroom_1_-Photoroom_az4yog.png");
+    animation: none;
+    filter: none;
+  }
+
+  .particulas {
+    display: none;
+  }
+
+  .conjuntoCartas {
+    filter: none;
+  }
+
+  .cartaAnime {
+    animation: none;
+    will-change: auto;
+    box-shadow: 0 0.45rem 1rem rgba(0, 0, 0, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personagemHero::before,
+  .particulas span,
+  .cartaAnime {
+    animation: none;
+  }
+
+  .cartaAnime {
+    will-change: auto;
   }
 }
 
