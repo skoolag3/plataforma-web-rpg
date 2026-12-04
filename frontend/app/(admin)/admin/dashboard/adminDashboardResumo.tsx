@@ -5,6 +5,7 @@ import {
   Plus,
   RefreshCw,
   ShieldAlert,
+  ShoppingBag,
   Sparkles,
   Swords,
   Users,
@@ -33,7 +34,7 @@ type Metrica = {
   pergunta: string;
   valor: string;
   destaque: string;
-  detalhe: string;
+  detalhe?: string;
   progresso?: number;
   tom?: "verde" | "roxo" | "amarelo";
   icon: LucideIcon;
@@ -150,10 +151,16 @@ export function DashboardResumo({
       pergunta: `Pity médio: ${economia?.pityMedio ?? 0}`,
       valor: formatarNmr(economia?.girosGachaPeriodo ?? 0),
       destaque: `${formatarNmr(economia?.rubysGastosGachaPeriodo ?? 0)} rubys`,
-      detalhe: `Loja: ${formatarMoeda(economia?.receitaBrlPeriodo ?? 0)}`,
       icon: Coins,
       onClick: onAbrirPityGacha,
       href: "/admin/banners",
+    },
+    {
+      label: "Loja (receita)",
+      pergunta: rotuloPeriodo[periodo],
+      valor: formatarMoeda(economia?.receitaBrlPeriodo ?? 0),
+      destaque: `${formatarNmr(economia?.comprasPagasPeriodo ?? 0)} pacotes vendidos`,
+      icon: ShoppingBag,
     },
     {
       label: "Catálogo & Skills",
@@ -254,7 +261,9 @@ export function DashboardResumo({
                   <strong>{valor}</strong>
                   <span className={styles.metricaDestaque}>{destaque}</span>
                 </div>
-                <small className={styles.metricaDetalhe}>{detalhe}</small>
+                {detalhe ? (
+                  <small className={styles.metricaDetalhe}>{detalhe}</small>
+                ) : null}
 
                 {progresso !== undefined ? (
                   <span className={styles.progresso}>
@@ -275,6 +284,18 @@ export function DashboardResumo({
                 >
                   {conteudo}
                 </button>
+              );
+            }
+
+            if (!href) {
+              return (
+                <article
+                  className={`${styles.metrica} ${styles.metricaEstatica}`}
+                  data-tom={tom}
+                  key={label}
+                >
+                  {conteudo}
+                </article>
               );
             }
 

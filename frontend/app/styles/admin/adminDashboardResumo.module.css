@@ -126,7 +126,7 @@
 }
 .metricas {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.5rem;
 }
 .metrica {
@@ -155,6 +155,13 @@
 .metrica:hover {
   border-color: rgba(190, 242, 100, 0.35);
   transform: translateY(-2px);
+}
+.metricaEstatica {
+  cursor: default;
+}
+.metricaEstatica:hover {
+  border-color: rgba(148, 163, 184, 0.14);
+  transform: none;
 }
 .metrica[data-tom="amarelo"] {
   border-color: rgba(251, 191, 36, 0.28);
