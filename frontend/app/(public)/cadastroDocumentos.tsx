@@ -59,9 +59,49 @@ export function CadastroDocumentos({
             </>
           ) : (
             <>
-              <p>Usamos os dados de cadastro, como nome no jogo e e-mail, para criar e proteger sua conta. Guardamos também seu progresso, cartas e atividades necessárias ao funcionamento do jogo.</p>
-              <p>Seu nome no jogo e informações públicas do perfil podem ser vistos por outros jogadores. Não exibimos sua senha; ela é usada apenas para autenticação.</p>
-              <p>Você pode gerenciar seus dados de conta e solicitar a exclusão do perfil nas configurações. As imagens das cartas e do jogo são cadastradas pela administração.</p>
+              <p>
+                <strong>Responsável e contato.</strong> O AnimeCards é um
+                projeto acadêmico desenvolvido por Gabriel Rogerio Gomes
+                Barbosa. Para pedir acesso, correção ou exclusão dos seus dados,
+                escreva para{" "}
+                <a href="mailto:redgamesdzn@gmail.com">
+                  redgamesdzn@gmail.com
+                </a>
+                .
+              </p>
+              <p>
+                <strong>Dados usados no jogo.</strong> Usamos os dados de
+                cadastro, como nome no jogo e e-mail, para criar e proteger sua
+                conta. Guardamos também seu progresso, cartas e atividades
+                necessárias ao funcionamento do jogo. Seu nome no jogo e as
+                informações públicas do perfil podem ser vistos por outros
+                jogadores. Não exibimos sua senha; ela é usada apenas para
+                autenticação.
+              </p>
+              <p>
+                <strong>Quem recebe seus dados.</strong> Para o jogo funcionar,
+                usamos serviços de terceiros: Vercel e Supabase (hospedagem e
+                banco de dados), Cloudinary (imagens), Stripe (pagamentos de
+                teste), Google (login, quando você escolher entrar com a conta
+                Google) e um provedor de e-mail (verificação e recuperação de
+                conta). Se o recurso estiver ativo, o texto que você escreve ao
+                chefe da expedição pode ser enviado a um serviço de IA (Gemini
+                ou OpenAI) para avaliação.
+              </p>
+              <p>
+                <strong>Exclusão e retenção.</strong> Ao solicitar a exclusão,
+                há 30 dias para cancelar. Depois desse prazo, seu nome e e-mail
+                são substituídos, os dados do perfil e as referências às
+                imagens são removidos, e a conta é desativada. Registros de
+                partidas e transações podem permanecer vinculados à conta
+                excluída para histórico e controle do jogo. As cópias de
+                segurança seguem a política do provedor de hospedagem; o projeto
+                ainda não definiu um prazo próprio.
+              </p>
+              <p>
+                <strong>Imagens do jogo.</strong> As imagens das cartas e do
+                jogo são cadastradas pela administração.
+              </p>
             </>
           )}
         </div>
